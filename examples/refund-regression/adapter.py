@@ -25,7 +25,8 @@ class RefundAgent:
         with self.tracer.start_as_current_span(name) as span:
             span.set_attribute("gen_ai.operation.name", "execute_tool")
             span.set_attribute("gen_ai.tool.name", name)
-            span.set_attribute("gen_ai.tool.call.id", trace.format_span_id(span.get_span_context().span_id))
+            span_id = trace.format_span_id(span.get_span_context().span_id)
+            span.set_attribute("gen_ai.tool.call.id", span_id)
             span.set_attribute("gen_ai.tool.call.arguments", json.dumps({"order_id": order_id}))
             result = action()
             span.set_attribute("gen_ai.tool.call.result", json.dumps(result))

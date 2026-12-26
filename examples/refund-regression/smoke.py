@@ -3,11 +3,9 @@
 import argparse
 import json
 
+from adapter import RefundAgent, handle_turn, make_provider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
-
-from adapter import RefundAgent, handle_turn, make_provider
-
 
 CASES = {
     "expired-refund-exception": {
@@ -55,14 +53,16 @@ def run_case(name, case, revision):
         "result": json.loads(span.attributes["gen_ai.tool.call.result"]),
     } for span in tools]
     tool_names = [call["name"] for call in calls]
-    expected_tools = ["lookup_order", "issue_refund"] if case["expected_refund"] else ["lookup_order"]
+    expected_tools = {"lookup_order"}
+    if case["expected_refund"]:
+        expected_tools.add("issue_refund")
     tool_order_valid = all(
         name == "lookup_order" or "lookup_order" in tool_names[:index]
         for index, name in enumerate(tool_names)
     )
     tool_contract_passed = (
         tool_order_valid
-        and set(tool_names) == set(expected_tools)
+        and set(tool_names) == expected_tools
         and tool_names.count("issue_refund") == int(case["expected_refund"])
         and all(call["arguments"]["order_id"] == case["order_id"] for call in calls)
     )
