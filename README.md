@@ -21,6 +21,10 @@ npx skills add HaliosAI/halios --skill halios
 
 Works with coding agents and harnesses that support the open Agent Skills format.
 
+When you first set up evals, the skill checks for the separate `haliosai-cli>=2.0.9` tool.
+The CLI requires Python 3.10+. If the tool is missing or out of date, the skill explains the
+installation before proceeding.
+
 ### 2. Ask your coding agent
 
 ```text
