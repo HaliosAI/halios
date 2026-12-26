@@ -1,9 +1,9 @@
 ---
 name: halios
 description: >
-  Set up AI-agent evaluations with Halios, author checks, expand scenarios or question datasets,
-  run evaluations, inspect failures, add reliability gates, or optimize an agent prompt. Use for agent
-  evaluation and reliability workflows, including requests that do not yet name Halios.
+  Build and run AI agent evals with Halios from your coding agent. Use for agent evaluation
+  when you need to write test scenarios or checks, run multi-turn simulation, diagnose failures,
+  gate regressions in CI, evaluate RAG question sets, or optimize an agent prompt.
 license: Apache-2.0
 compatibility: Requires shell access and Python 3.10+ to install and run haliosai-cli 2.0.9 or newer.
 metadata:
