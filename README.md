@@ -1,13 +1,9 @@
-# Halios
+# Halios CLI and Agent Skill
 
 [![PyPI version](https://img.shields.io/pypi/v/haliosai-cli.svg)](https://pypi.org/project/haliosai-cli/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/HaliosAI/halios/blob/main/LICENSE)
 
-# Halios
-
-**Evals for any agent in minutes.**
-
-Halios brings evals to your coding agent. Add the open-source Halios skill to **Codex**, **Claude Code**, **Cursor**, or another coding agent, then create scenarios, run fresh multi-turn trials, investigate failures, and verify improvements from your development workflow.
+Use Halios to test AI agents with fresh multi-turn user simulations, inspect OpenTelemetry tool-call evidence, and gate regressions in CI. The open-source Agent Skill lets Codex, Claude Code, Cursor, and other coding agents build and maintain evaluation scenarios and checks in your repository. The `halios` CLI connects to the Halios evaluation runtime and is published on PyPI as `haliosai-cli`.
 
 ---
 
@@ -24,6 +20,13 @@ Works with coding agents and harnesses that support the open Agent Skills format
 When you first set up evals, the skill checks for the separate `haliosai-cli>=2.0.9` tool.
 The CLI requires Python 3.10+. If the tool is missing or out of date, the skill explains the
 installation before proceeding.
+
+For a CLI-only setup, install the package and check its version:
+
+```bash
+uv tool install 'haliosai-cli>=2.0.9,<3'
+halios --version
+```
 
 ### 2. Ask your coding agent
 
@@ -52,6 +55,16 @@ Add a GitHub Action that blocks regressions.
 ```
 
 ---
+
+## Runnable example
+
+[Reproduce an unauthorized refund](https://github.com/HaliosAI/halios/tree/main/examples/refund-regression) with a small Python agent, a three-turn failure, a passing fix, checked-in tool and ledger reports, and a CI job. The local smoke runs with a synthetic ledger. The included Halios suite connects the same application to fresh user simulations.
+
+## Engineering guides on GitHub
+
+- [Reproduce a multi-turn refund policy failure](https://github.com/HaliosAI/halios/blob/main/docs/guides/multi-turn-agent-testing.md)
+- [Gate AI agent regressions in GitHub Actions](https://github.com/HaliosAI/halios/blob/main/docs/guides/regression-testing-in-github-actions.md)
+- [Turn an agent trace into a regression case](https://github.com/HaliosAI/halios/blob/main/docs/guides/trace-to-regression-scenario.md)
 
 ## How it works
 
@@ -94,9 +107,13 @@ Use the same scenarios and checks while developing locally, gating changes in CI
 
 ## Resources
 
-- [Documentation](https://docs.halios.ai)
+- [Run your first AI agent evaluation](https://docs.halios.ai/getting-started/run-your-first-eval)
+- [Test an AI agent with multi-turn simulation](https://halios.ai/blog/test-ai-agent-multi-turn-simulation)
+- [Run agent regression tests in GitHub Actions](https://docs.halios.ai/guides/agent-regression-testing-ci)
+- [Create a regression scenario from a failed production trace](https://docs.halios.ai/guides/trace-to-regression-scenario)
+- [CLI command reference](https://docs.halios.ai/reference/cli)
 - [Halios](https://halios.ai)
-- [Halios skill source](./skills/halios)
+- [Halios skill source](https://github.com/HaliosAI/halios/tree/main/skills/halios)
 - [Python SDK](https://github.com/HaliosAI/haliosai-python-sdk)
 
 ---

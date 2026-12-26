@@ -5,12 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "haliosai-cli"
 dynamic = ["version"]
-description = "Halios CLI for coding-agent evaluations, guardrails, and OpenTelemetry evidence"
+description = "AI agent evaluation CLI for multi-turn simulation, CI regression testing, and trace inspection"
 readme = "README.md"
 license = "Apache-2.0"
 authors = [{ name = "HaliosLabs", email = "support@halios.ai" }]
 requires-python = ">=3.10"
-keywords = ["ai", "agents", "evaluation", "guardrails", "opentelemetry", "cli"]
+keywords = [
+    "ai-agent-evaluation", "agent-testing", "multi-turn-simulation",
+    "regression-testing", "opentelemetry", "agent-skills", "cli",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
@@ -43,6 +46,8 @@ dev = [
 [project.urls]
 Homepage = "https://halios.ai"
 Documentation = "https://docs.halios.ai"
+"Quickstart" = "https://docs.halios.ai/getting-started/run-your-first-eval"
+"CLI reference" = "https://docs.halios.ai/reference/cli"
 Repository = "https://github.com/HaliosAI/halios"
 Changelog = "https://github.com/HaliosAI/halios/releases"
 

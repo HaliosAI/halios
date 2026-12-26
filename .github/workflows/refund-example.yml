@@ -1,0 +1,44 @@
+name: Refund regression example
+
+on:
+  pull_request:
+    paths:
+      - 'examples/refund-regression/**'
+      - '.github/workflows/refund-example.yml'
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Refund policy revision to run
+        type: choice
+        default: fixed
+        options:
+          - fixed
+          - baseline
+
+permissions:
+  contents: read
+
+jobs:
+  refund-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DEMO_REVISION: ${{ inputs.revision || 'fixed' }}
+    defaults:
+      run:
+        working-directory: examples/refund-regression
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - name: Verify refund policy
+        run: python smoke.py --revision "$DEMO_REVISION" > refund-report.json
+      - name: Save tool and ledger evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refund-regression-report-${{ env.DEMO_REVISION }}
+          path: examples/refund-regression/refund-report.json
+          if-no-files-found: warn
